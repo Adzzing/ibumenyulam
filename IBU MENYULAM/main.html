@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ibu Menyulam - Kreativitas & Pemberdayaan</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration for Custom Colors & Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pastel-pink': '#FCE4EC',
+                        'pastel-blue': '#E1F5FE',
+                        'pastel-green': '#E8F5E9',
+                        'pastel-yellow': '#FFF9C4',
+                        'brand-brown': '#5D4037',
+                        'brand-gold': '#BCAAA4',
+                        'brand-cream': '#FAF9F6'
+                    },
+                    fontFamily: {
+                        'serif': ['Lora', 'serif'],
+                        'sans': ['Nunito', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for subtle animations -->
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #4A4A4A;
+        }
+        .fade-in {
+            animation: fadeIn 1.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hover-scale {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-scale:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+        .bg-pattern {
+            background-image: radial-gradient(#BCAAA4 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <nav class="fixed w-full bg-white/90 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-20 items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-3">
+                    <img class="h-12 w-12 rounded-full object-cover border-2 border-pastel-pink shadow-sm" src="logo.jpeg" alt="Logo Ibu Menyulam">
+                    <span class="font-serif font-semibold text-2xl text-brand-brown tracking-wide">Ibu Menyulam</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#beranda" class="text-gray-600 hover:text-brand-brown transition-colors font-medium">Beranda</a>
+                    <a href="#tentang" class="text-gray-600 hover:text-brand-brown transition-colors font-medium">Tentang Kami</a>
+                    <a href="#promosi" class="text-gray-600 hover:text-brand-brown transition-colors font-medium">Layanan</a>
+                    <a href="#galeri" class="text-gray-600 hover:text-brand-brown transition-colors font-medium">Galeri Karya</a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-brown focus:outline-none">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#beranda" class="block px-3 py-2 text-gray-600 hover:bg-pastel-pink hover:text-brand-brown rounded-md font-medium">Beranda</a>
+                <a href="#tentang" class="block px-3 py-2 text-gray-600 hover:bg-pastel-pink hover:text-brand-brown rounded-md font-medium">Tentang Kami</a>
+                <a href="#promosi" class="block px-3 py-2 text-gray-600 hover:bg-pastel-pink hover:text-brand-brown rounded-md font-medium">Layanan</a>
+                <a href="#galeri" class="block px-3 py-2 text-gray-600 hover:bg-pastel-pink hover:text-brand-brown rounded-md font-medium">Galeri Karya</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="beranda" class="pt-28 pb-16 md:pt-36 md:pb-24 bg-gradient-to-br from-pastel-pink/30 via-white to-pastel-blue/30 overflow-hidden relative">
+        <div class="absolute inset-0 bg-pattern opacity-10 pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 text-center md:text-left mb-10 md:mb-0 pr-0 md:pr-10 fade-in">
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-serif font-bold text-brand-brown leading-tight mb-4">
+                    Merajut Asa,<br>
+                    <span class="text-brand-gold italic">Menjahit Keindahan.</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-lg mx-auto md:mx-0">
+                    Karya kriya buatan tangan penuh cinta dari para ibu. Menghadirkan kualitas, keunikan, dan semangat pemberdayaan di setiap tusukannya.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="#galeri" class="bg-brand-brown text-white px-8 py-3 rounded-full font-medium hover:bg-opacity-90 transition shadow-md text-center">Lihat Karya Kami</a>
+                    <a href="#promosi" class="bg-white text-brand-brown border border-brand-brown px-8 py-3 rounded-full font-medium hover:bg-brand-cream transition shadow-sm text-center">Program Kami</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center fade-in" style="animation-delay: 0.2s;">
+                <div class="relative w-72 h-72 md:w-96 md:h-96">
+                    <div class="absolute inset-0 bg-pastel-pink rounded-full blur-2xl opacity-60 animate-pulse"></div>
+                    <img src="logo.jpeg" alt="Ibu Menyulam" class="relative w-full h-full object-cover rounded-full shadow-2xl border-4 border-white p-2">
+                    
+                    <!-- Decorative Elements -->
+                    <div class="absolute -bottom-4 -left-4 bg-white p-3 rounded-2xl shadow-lg flex items-center gap-2">
+                        <span class="text-2xl">🧵</span>
+                        <span class="font-serif font-semibold text-sm text-brand-brown">100% Handmade</span>
+                    </div>
+                    <div class="absolute -top-4 -right-4 bg-white p-3 rounded-2xl shadow-lg flex items-center gap-2">
+                        <span class="text-2xl">✨</span>
+                        <span class="font-serif font-semibold text-sm text-brand-brown">Penuh Cinta</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMPLATE 1: PENDAHULUAN & PERKENALAN -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-gold font-semibold tracking-wider uppercase text-sm">Cerita Kami</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-brown mt-2">Mengenal Ibu Menyulam</h2>
+                <div class="w-24 h-1 bg-pastel-pink mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/2 order-2 lg:order-1 grid grid-cols-2 gap-4">
+                    <img src="kegiatan.jpg" alt="Kegiatan" class="rounded-2xl object-cover w-full h-96 hover-scale">
+                    <img src="kebersamaan ibu ibu.jpg" alt="Kebersamaan Ibu-ibu" class="rounded-2xl object-cover w-full h-96 mt-10 lg:mt-16 hover-scale">
+                </div>
+                <div class="lg:w-1/2 order-1 lg:order-2">
+                    <h3 class="text-2xl font-serif font-semibold text-brand-brown mb-4">Berawal dari Hobi, Menjadi Berkat</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        Ibu Menyulam adalah sebuah inisiatif komunitas kreatif yang tumbuh dari semangat dan kolaborasi para ibu di lingkungan PKK RW 10, Perumahan Malaka Country Estate.
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        Telah berjalan sejak tahun 2025, kegiatan kami awalnya merupakan wadah silaturahmi. Namun, seiring berjalannya waktu, visi kami telah berkembang. Dari sekadar hobi, kini Ibu Menyulam bercita-cita untuk menjadi wadah pemberdayaan ekonomi bagi para anggotanya.
+                    </p>
+                    
+                    <div class="bg-brand-cream p-6 rounded-2xl border-l-4 border-pastel-pink">
+                        <p class="font-serif italic text-brand-brown">
+                            "Kami ingin meningkatkan keterampilan, menciptakan produk berkualitas tinggi, dan pada akhirnya memberikan penghasilan tambahan yang berarti bagi para ibu, sekaligus memperkuat ikatan komunitas."
+                        </p>
+                    </div>
+
+                    <div class="mt-12 grid gap-6 md:grid-cols-2">
+                        <div class="bg-pastel-pink p-6 rounded-3xl shadow-sm">
+                            <h4 class="text-2xl font-serif font-semibold text-brand-brown mb-4">Visi Kami</h4>
+                            <p class="text-gray-600 leading-relaxed">
+                                Menjadi komunitas kreatif yang memberdayakan ibu-ibu melalui seni sulam dan kerajinan tangan, sehingga mampu menciptakan karya berkualitas, mandiri secara ekonomi, dan terus melestarikan tradisi lokal.
+                            </p>
+                        </div>
+                        <div class="bg-pastel-blue p-6 rounded-3xl shadow-sm">
+                            <h4 class="text-2xl font-serif font-semibold text-brand-brown mb-4">Misi Kami</h4>
+                            <ul class="list-disc list-inside text-gray-600 space-y-3 leading-relaxed">
+                                <li>Menyediakan ruang belajar dan pelatihan keterampilan sulam, rajut, dan jahit.</li>
+                                <li>Membangun jaringan pemasaran untuk mempromosikan produk ibu-ibu lokal.</li>
+                                <li>Menciptakan lingkungan yang inklusif, kolaboratif, dan penuh semangat kebersamaan.</li>
+                                <li>Mendukung peningkatan kesejahteraan anggota melalui peluang usaha kreatif.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMPLATE 2: PROMOSI & LAYANAN -->
+    <section id="promosi" class="py-20 bg-brand-brown text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-gold font-semibold tracking-wider uppercase text-sm">Apa yang Kami Tawarkan</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold mt-2">Layanan & Keahlian Kami</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-brand-gold/80">Dukung karya lokal atau bergabunglah bersama kami untuk belajar keterampilan baru.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl hover:bg-white/20 transition-all duration-300 border border-white/10 hover-scale text-center">
+                    <div class="w-16 h-16 bg-pastel-pink rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🪡</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold mb-3">Menyulam (Embroidery)</h3>
+                    <p class="text-sm text-gray-300">Seni menghias kain dengan benang. Kami menerima pesanan hiasan dinding, pakaian, hingga hoop art custom.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl hover:bg-white/20 transition-all duration-300 border border-white/10 hover-scale text-center">
+                    <div class="w-16 h-16 bg-pastel-blue rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🧵</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold mb-3">Sashiko</h3>
+                    <p class="text-sm text-gray-300">Teknik sulam jelujur khas Jepang yang elegan. Tersedia dalam bentuk pouch, totebag, dan taplak meja.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl hover:bg-white/20 transition-all duration-300 border border-white/10 hover-scale text-center">
+                    <div class="w-16 h-16 bg-pastel-green rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">🧶</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold mb-3">Crochet (Rajutan)</h3>
+                    <p class="text-sm text-gray-300">Kreasi rajut tangan yang menghasilkan tas cantik, topi, hingga boneka amigurumi yang lucu untuk si kecil.</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white/10 backdrop-blur-sm p-8 rounded-3xl hover:bg-white/20 transition-all duration-300 border border-white/10 hover-scale text-center">
+                    <div class="w-16 h-16 bg-pastel-yellow rounded-full flex items-center justify-center mx-auto mb-6">
+                        <span class="text-3xl">👗</span>
+                    </div>
+                    <h3 class="text-xl font-serif font-semibold mb-3">Menjahit (Sewing)</h3>
+                    <p class="text-sm text-gray-300">Pembuatan pakaian dan pernak-pernik rumah tangga. Kami juga membuka kelas belajar menjahit dasar.</p>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center bg-white/5 p-8 rounded-3xl border border-white/10">
+                <h3 class="text-2xl font-serif font-semibold mb-4">Tertarik Mengadakan Workshop atau Pesan Grosir?</h3>
+                <p class="mb-6 text-gray-300 max-w-xl mx-auto">Kami terbuka untuk kerjasama pengadaan suvenir acara, hampers, maupun pengadaan kelas keterampilan (workshop) di instansi Anda.</p>
+                <a href="#kontak" class="inline-block bg-pastel-pink text-brand-brown px-8 py-3 rounded-full font-bold hover:bg-white transition shadow-lg">Hubungi Kami Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMPLATE 3: HASIL KARYA YANG DIHASILKAN -->
+    <section id="galeri" class="py-20 bg-brand-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="text-brand-gold font-semibold tracking-wider uppercase text-sm">Katalog Portofolio</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-brand-brown mt-2">Galeri Hasil Karya Kami</h2>
+                <div class="w-24 h-1 bg-pastel-blue mx-auto mt-4 rounded-full"></div>
+                <p class="mt-4 text-gray-600">Melalui setiap tusukan dan simpul, kami menenun kisah pemberdayaan dan keindahan.</p>
+            </div>
+
+            <!-- Masonry Grid Layout -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Gallery Item 1 -->
+                <div class="group relative overflow-hidden rounded-3xl shadow-sm hover-scale aspect-square">
+                    <img src="https://placehold.co/600x600/FCE4EC/5D4037?text=Hoop+Art+Floral" alt="Hoop Art Embroidery" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-brown/90 via-brand-brown/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-pastel-pink text-sm font-semibold mb-1">Menyulam</span>
+                        <h3 class="text-white text-xl font-serif font-bold">Hoop Art Bunga Floral</h3>
+                        <p class="text-gray-200 text-sm mt-2">Hiasan dinding eksklusif dengan detail bunga 3 dimensi.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 2 -->
+                <div class="group relative overflow-hidden rounded-3xl shadow-sm hover-scale aspect-square">
+                    <img src="https://placehold.co/600x600/E8F5E9/5D4037?text=Sashiko+Pouch" alt="Sashiko Pouch" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-brown/90 via-brand-brown/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-pastel-green text-sm font-semibold mb-1">Sashiko</span>
+                        <h3 class="text-white text-xl font-serif font-bold">Pouch Denim Sashiko</h3>
+                        <p class="text-gray-200 text-sm mt-2">Dompet kosmetik dari kain denim dengan motif geometris tradisional Jepang.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 3 -->
+                <div class="group relative overflow-hidden rounded-3xl shadow-sm hover-scale aspect-square">
+                    <img src="https://placehold.co/600x600/FFF9C4/5D4037?text=Boneka+Amigurumi" alt="Amigurumi" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-brown/90 via-brand-brown/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-pastel-yellow text-sm font-semibold mb-1">Crochet</span>
+                        <h3 class="text-white text-xl font-serif font-bold">Set Boneka Amigurumi</h3>
+                        <p class="text-gray-200 text-sm mt-2">Boneka rajut aman untuk bayi, dibuat dari benang katun pilihan.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 4 -->
+                <div class="group relative overflow-hidden rounded-3xl shadow-sm hover-scale aspect-square">
+                    <img src="https://placehold.co/600x600/E1F5FE/5D4037?text=Baju+Anak+Katun" alt="Baju Anak" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-brown/90 via-brand-brown/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-pastel-blue text-sm font-semibold mb-1">Menjahit</span>
+                        <h3 class="text-white text-xl font-serif font-bold">Dress Katun Anak</h3>
+                        <p class="text-gray-200 text-sm mt-2">Baju anak nyaman dengan desain vintage, dijahit dengan rapi dan kuat.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 5 -->
+                <div class="group relative overflow-hidden rounded-3xl shadow-sm hover-scale aspect-square">
+                    <img src="https://placehold.co/600x600/FCE4EC/5D4037?text=Totebag+Sulam" alt="Totebag Sulam" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-brown/90 via-brand-brown/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6">
+                        <span class="text-pastel-pink text-sm font-semibold mb-1">Menyulam & Menjahit</span>
+                        <h3 class="text-white text-xl font-serif font-bold">Totebag Kanvas Custom</h3>
+                        <p class="text-gray-200 text-sm mt-2">Tas belanja ramah lingkungan dengan inisial sulam tangan.</p>
+                    </div>
+                </div>
+
+                <!-- Gallery Item 6 -->
+                <div class="group relative overflow-hidden rounded-3xl shadow-sm hover-scale bg-white flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-brand-gold aspect-square">
+                    <div class="w-20 h-20 bg-brand-cream rounded-full flex items-center justify-center mb-4">
+                        <span class="text-4xl text-brand-brown">+</span>
+                    </div>
+                    <h3 class="text-brand-brown text-xl font-serif font-bold">Pesan Karyamu</h3>
+                    <p class="text-gray-500 text-sm mt-2">Punya ide desain sendiri? Diskusikan dengan kami untuk mewujudkannya.</p>
+                    <a href="#kontak" class="mt-4 text-brand-gold font-bold hover:underline">Hubungi Kami &rarr;</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontak" class="bg-white pt-16 pb-8 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+                <!-- Brand Info -->
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <img class="h-10 w-10 rounded-full border-2 border-pastel-pink" src="logo.jpeg" alt="Logo Ibu Menyulam">
+                        <span class="font-serif font-semibold text-xl text-brand-brown">Ibu Menyulam</span>
+                    </div>
+                    <p class="text-gray-600 mb-4">Kreativitas, Pemberdayaan, dan Tradisi dalam setiap helaian benang.</p>
+                    <div class="flex space-x-4">
+                        <!-- Instagram Link -->
+                        <a href="https://www.instagram.com/ibumenyulam/?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" class="text-gray-400 hover:text-pastel-pink transition" target="_blank" rel="noopener noreferrer" aria-label="Instagram Ibu Menyulam">
+                            <svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div>
+                    <h4 class="font-serif font-bold text-brand-brown mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#beranda" class="text-gray-600 hover:text-brand-brown transition">Beranda</a></li>
+                        <li><a href="#tentang" class="text-gray-600 hover:text-brand-brown transition">Tentang Kami</a></li>
+                        <li><a href="#promosi" class="text-gray-600 hover:text-brand-brown transition">Layanan</a></li>
+                        <li><a href="#galeri" class="text-gray-600 hover:text-brand-brown transition">Galeri Karya</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <h4 class="font-serif font-bold text-brand-brown mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-3 text-gray-600 text-sm">
+                        <li class="flex items-start">
+                            <span class="mr-2 mt-1">📍</span>
+                            <span>PKK RW 10, Perumahan Malaka Country Estate<br>Jakarta, Indonesia</span>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-2">✉️</span>
+                            <a href="mailto:halo@ibumenyulam.com" class="hover:text-brand-brown">halo@ibumenyulam.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <span class="mr-2">📱</span>
+                            <button onclick="copyToClipboard('+6281234567890')" class="hover:text-brand-brown flex items-center gap-1 group">
+                                +62 812-3456-7890 
+                                <span class="text-xs bg-gray-200 text-gray-600 px-1 rounded opacity-0 group-hover:opacity-100 transition-opacity">Salin</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-200 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+                <p>&copy; 2026 Ibu Menyulam. Hak cipta dilindungi.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Sticky Navbar Effect (Shrink on scroll)
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                navbar.classList.add('shadow-md');
+                navbar.classList.remove('shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md');
+                navbar.classList.add('shadow-sm');
+            }
+        });
+
+        // Copy to clipboard function (fallback safe)
+        function copyToClipboard(text) {
+            try {
+                const tempInput = document.createElement("input");
+                tempInput.value = text;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                
+                // Simple feedback without using alert()
+                const tooltip = document.createElement('div');
+                tooltip.textContent = 'Nomor tersalin!';
+                tooltip.style.position = 'fixed';
+                tooltip.style.bottom = '20px';
+                // Center horizontally
+                tooltip.style.left = '50%';
+                tooltip.style.transform = 'translateX(-50%)';
+                tooltip.style.backgroundColor = '#5D4037';
+                tooltip.style.color = 'white';
+                tooltip.style.padding = '10px 20px';
+                tooltip.style.borderRadius = '50px';
+                tooltip.style.zIndex = '1000';
+                tooltip.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+                
+                document.body.appendChild(tooltip);
+                
+                setTimeout(() => {
+                    document.body.removeChild(tooltip);
+                }, 3000);
+            } catch (err) {
+                console.error('Gagal menyalin teks: ', err);
+            }
+        }
+    </script>
+</body>
+</html>
